@@ -1,165 +1,156 @@
-\documentclass[10pt]{article}
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[a4paper,top=1.9cm,bottom=1.9cm,left=2.1cm,right=2.1cm]{geometry}
-\usepackage{charter}
-\usepackage{microtype}
-\usepackage{xcolor}
+\documentclass[10pt, letterpaper]{article}
+\usepackage[letterpaper, left=0.74in, right=0.74in, top=0.58in, bottom=0.60in]{geometry}
+\usepackage[table,svgnames]{xcolor}
+\usepackage{fontspec}
+\usepackage{amsmath, amssymb}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{titlesec}
 \usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{caption}
 \usepackage{tikz}
+\usepackage{needspace}
 \usepackage[most]{tcolorbox}
-\usepackage{amsmath}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks, colorlinks=true, urlcolor=brick, citecolor=brick, linkcolor=brick]{hyperref}
+\usepackage{xurl}
+\newcommand{\weburl}[1]{{\ttfamily\footnotesize\color{brickdk}\nolinkurl{#1}}}
 
-% ---- palette -------------------------------------------------------------
-\definecolor{accent}{HTML}{1A5CA8}
-\definecolor{rule}{HTML}{BFC7D1}
-\definecolor{boxbg}{HTML}{F2F6FB}
-\definecolor{boxline}{HTML}{D4E2F2}
-\definecolor{cardtext}{HTML}{3C3C3C}
-\definecolor{ink}{HTML}{1A1A1A}
-\color{ink}
+\definecolor{paper}{HTML}{FBFCFE}
+\definecolor{ink}{HTML}{16202E}
+\definecolor{brick}{HTML}{1D4ED8}
+\definecolor{brickdk}{HTML}{1E3A8A}
+\definecolor{muted}{HTML}{596577}
+\definecolor{rulewarm}{HTML}{D5E1F2}
+\definecolor{absbg}{HTML}{EEF4FD}
+\definecolor{tilebg}{HTML}{EDF3FD}
+\definecolor{headbg}{HTML}{E4EDF9}
+\definecolor{zebra}{HTML}{F3F8FD}
+\definecolor{quotebg}{HTML}{F5F7FA}
+\definecolor{goodbg}{HTML}{E2EEE4}\definecolor{goodtx}{HTML}{1F7A52}
+\definecolor{amberbg}{HTML}{F4E8CF}\definecolor{ambertx}{HTML}{956517}
+\definecolor{badbg}{HTML}{F3E1DC}\definecolor{badtx}{HTML}{A4382A}
 
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
-\linespread{1.04}
+\pagecolor{paper}\color{ink}
 
-% ---- helpers -------------------------------------------------------------
-\newcommand{\eyebrow}[1]{{\footnotesize\color{accent}\textls[150]{\textsc{\textbf{#1}}}}}
-\newcommand{\lab}[1]{{\footnotesize\color{accent}\textls[80]{\textsc{\textbf{#1}}}}}
-\newcommand{\meta}[2]{\lab{#1}~{\footnotesize #2}}
-\newcommand{\sep}{\hspace{0.5em}{\color{rule}\footnotesize$\vert$}\hspace{0.5em}}
-\newcommand{\code}[1]{{\small\ttfamily #1}}
-\newcommand{\badge}[1]{\tikz[baseline=-0.55ex]{\node[circle,fill=accent,text=white,font=\footnotesize\bfseries,inner sep=0pt,minimum size=15pt]{#1};}}
-\newcommand{\sectlabel}[2]{%
-  \vspace{0.7em}%
-  {\footnotesize\color{accent}\textls[120]{\textsc{\textbf{Section #1}}}}\\[0.2em]%
-  {\large\bfseries #2}\par\vspace{0.2em}}
+\setmainfont{Lora}[Path=assets/fonts/, Extension=.ttf, UprightFont=Lora-Regular, BoldFont=Lora-Bold, ItalicFont=Lora-Italic, BoldItalicFont=Lora-BoldItalic]
+\newfontfamily\semi{Lora SemiBold}[Path=assets/fonts/, Extension=.ttf, UprightFont=Lora-SemiBold, BoldFont=Lora-Bold, ItalicFont=Lora-SemiBoldItalic, BoldItalicFont=Lora-BoldItalic]
+\setmonofont{Anonymous Pro}[Path=assets/fonts/, Extension=.ttf, UprightFont=AnonymousPro-Regular, BoldFont=AnonymousPro-Bold, ItalicFont=AnonymousPro-Italic, Scale=0.86]
+\newfontfamily\sanssemi{Inter SemiBold}[Path=assets/fonts/, Extension=.otf, UprightFont=Inter-SemiBold]
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.0pt}\linespread{1.05}
+\captionsetup{font={footnotesize,color=muted}, labelfont={bf,color=ink}, labelsep=period, skip=3pt}
+
+\newcommand{\seclabel}[1]{{\sanssemi\fontsize{6.8}{8}\selectfont\color{brick}\addfontfeatures{LetterSpace=18.0}\MakeUppercase{#1}}}
+\titleformat{\section}{\semi\fontsize{11.5}{14}\selectfont\color{ink}}{}{0em}{}
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\newcommand{\sect}[2]{\Needspace*{5\baselineskip}\vspace{6pt}\seclabel{#1}\vspace{-1pt}\section*{#2}}
+
+\newcommand{\fn}[1]{{\ttfamily\footnotesize\color{brickdk}#1}}
+\newtcbox{\pill}[1][good]{on line, boxrule=0pt, boxsep=0pt, left=3pt, right=3pt, top=1pt, bottom=1pt, arc=2.4pt, colback=#1, fontupper=\sanssemi\fontsize{6.2}{7}\selectfont}
+\newcommand{\pass}[1]{{\pill[goodbg]{\textcolor{goodtx}{#1}}}}
+\newcommand{\caut}[1]{{\pill[amberbg]{\textcolor{ambertx}{#1}}}}
+\newcommand{\miss}[1]{{\pill[badbg]{\textcolor{badtx}{#1}}}}
+
+\newcommand{\meta}[2]{{\sanssemi\fontsize{6.3}{7}\selectfont\color{brick}\addfontfeatures{LetterSpace=10.0}\MakeUppercase{#1}}\hspace{4pt}{\ttfamily\fontsize{7.5}{8}\selectfont\color{ink}#2}}
+\newcommand{\divr}{\hspace{7pt}\textcolor{rulewarm}{\rule[-0.45ex]{0.4pt}{1.7ex}}\hspace{7pt}}
+\newcommand{\kptf}[1]{\tikz[baseline=(c.base)]{\node[fill=brick,circle,inner sep=0pt,minimum size=14pt,text=white,font=\sanssemi\fontsize{8.5}{8.5}\selectfont](c){#1};}}
+\newcommand{\msgcard}[3]{\begin{tcolorbox}[enhanced,nobeforeafter,width=\linewidth,height=3.9cm,boxrule=0pt,colback=tilebg,arc=3pt,left=10pt,right=9pt,top=7pt,bottom=6pt,valign=top,borderline west={2.2pt}{0pt}{brick}]
+  {\kptf{#1}}\\[4pt]{\raggedright\semi\fontsize{9.2}{10.4}\selectfont\color{ink}#2\par}\vspace{3pt}{\raggedright\fontsize{7.9}{9.2}\selectfont\color{muted}#3\par}\end{tcolorbox}}
 
 \begin{document}
-\thispagestyle{empty}
+\fontsize{9}{12}\selectfont
 
-% ---- eyebrow -------------------------------------------------------------
-{\color{rule}\hrule height 0.8pt}
-\vspace{0.5em}
-\eyebrow{Technical Research Note · Single-Cell Perturbation Prediction · CrunchDAO Broad Obesity}
-\vspace{0.8em}
+{\color{ink}\hrule height 0.9pt}
+\vspace{7pt}
+{\sanssemi\fontsize{7.3}{9}\selectfont\color{brick}\addfontfeatures{LetterSpace=18.0}\MakeUppercase{Technical Research Note \;\textperiodcentered\; Single-Cell Perturbation Prediction \;\textperiodcentered\; CrunchDAO Broad Obesity}}
 
-% ---- title ---------------------------------------------------------------
-{\LARGE\bfseries Perturbation-Space Projection for Held-Out Genetic\\ Perturbations in a Single-Cell Obesity Model\par}
-\vspace{0.4em}
-{\large\itshape\color{accent} From dual-embedding ensembles for single genes to eigen-perturbation OOD transfer for gene pairs.\par}
-\vspace{0.7em}
+\vspace{5pt}
+{\semi\fontsize{18}{22}\selectfont\color{ink} Perturbation-Space Projection for Held-Out Genetic Perturbations in a Single-Cell Obesity Model\par}
+\vspace{3pt}
+{\itshape\fontsize{11.5}{14.5}\selectfont\color{brick} From dual-embedding ensembles for single genes to eigen-perturbation OOD transfer for gene pairs.\par}
 
-An obesity drug-discovery screen perturbs a limited panel of genes, but the questions that matter concern genes and gene pairs that were never measured. Both parts of the CrunchDAO Broad obesity challenge ask the same thing: given single-cell RNA-seq of control and perturbed cells, predict the full single-cell response to \emph{held-out} CRISPR perturbations. Part~1 covers unseen single genes; Part~2 covers unseen two-gene combinations. This note documents the two submissions and the shift, between them, from modelling cells to modelling perturbations.
+\vspace{7pt}
+{\fontsize{10}{13.6}\selectfont
+An obesity drug-discovery screen perturbs a limited panel of genes, but the questions that matter concern genes and gene pairs that were never measured. Both parts of the CrunchDAO Broad obesity challenge ask the same thing: given single-cell RNA-seq of control and perturbed cells, predict the full single-cell response to held-out CRISPR perturbations. Part~1 covers unseen single genes; Part~2 covers unseen two-gene combinations. This note documents the two submissions and the shift, between them, from modelling cells to modelling perturbations.\par}
 
-\vspace{0.5em}
-{\small\textbf{Francesco Orsi, PhD} · Independent researcher, Switzerland · December 31, 2026 · Submission Note v1.0}
+\vspace{7pt}
+{\semi\fontsize{9}{11}\selectfont\color{ink} Francesco Orsi, PhD}\;{\color{muted}\fontsize{8.6}{11}\selectfont\textperiodcentered\; Independent researcher, Switzerland \;\textperiodcentered\; December 31, 2026 \;\textperiodcentered\; Submission Note v1}
 
-\vspace{0.6em}
-{\color{rule}\hrule height 0.6pt}
-\vspace{0.5em}
-\meta{DATA}{CrunchDAO Broad obesity scRNA-seq}\sep
-\meta{TASKS}{broad-obesity-1 / -2}\sep
-\meta{LICENSE}{MIT}\sep
-\lab{CODE}\\[0.2em]
-{\footnotesize\ttfamily github.com/FranzuBaren/crunchdao-broad-obesity}
-\vspace{0.4em}
-{\color{rule}\hrule height 0.6pt}
+\vspace{8pt}
+{\color{rulewarm}\hrule height 0.4pt}\vspace{5pt}
+{\raggedright\setlength{\baselineskip}{15pt}%
+\meta{Data}{CrunchDAO Broad obesity scRNA-seq}\divr\meta{Tasks}{broad-obesity-1 / -2}\divr\meta{License}{MIT}\divr\meta{Code}{github.com/FranzuBaren/crunchdao-broad-obesity}\par}
+\vspace{5pt}{\color{rulewarm}\hrule height 0.4pt}
 
-% ---- abstract ------------------------------------------------------------
-\vspace{0.8em}
-\begin{tcolorbox}[enhanced,colback=boxbg,colframe=boxline,boxrule=0.4pt,arc=1pt,
-  left=12pt,right=10pt,top=8pt,bottom=8pt,
-  borderline west={2.2pt}{0pt}{accent}]
-\lab{Abstract}\\[0.3em]
-{\small
-Deep-learning perturbation models do not yet beat simple linear baselines on single-cell perturbation prediction (Ahlmann-Eltze et al., 2025). Both submissions take that result seriously and invest in feature engineering and structure rather than model capacity. \textbf{Part~1} (single-gene) predicts the response of 2{,}863 held-out targets with a multi-strategy ensemble: two complementary gene embeddings (a response-delta PCA and a cell coexpression PCA), three linear predictors (RidgeCV, a shrinkage Ridge, and distance-weighted KNN) blended by true leave-one-out cross-validation, and a mixture-of-programs cell generator with per-program low-rank covariance so predicted populations keep realistic gene-gene structure. \textbf{Part~2} (combinatorial) reframes the problem in delta space: a Delta-SVD builds \emph{eigen-perturbations} from the 11 known single-gene deltas, Ridge out-of-distribution transfer carries those deltas to the 7 held-out targets across 90{,}815 cells, the combined delta is denoised by projection onto the leading eigen-perturbations, and cells are generated by adding the clean delta to sampled controls. Both pipelines train and infer within the CrunchDAO cloud budget on CPU/GPU; final private-leaderboard standings are reported by CrunchDAO and are not restated here.}
+\vspace{9pt}
+\begin{tcolorbox}[enhanced,boxrule=0pt,colback=absbg,arc=4pt,left=13pt,right=12pt,top=8pt,bottom=8pt,borderline west={2.8pt}{0pt}{brick}]
+\seclabel{Abstract}\vspace{3pt}\par
+{\fontsize{8.6}{11.2}\selectfont
+Deep-learning perturbation models do not yet beat simple linear baselines on single-cell perturbation prediction (Ahlmann-Eltze et al., 2025). Both submissions take that result seriously and invest in feature engineering and structure rather than model capacity. \textbf{Part~1} (single-gene) predicts the response of 2{,}863 held-out targets with a multi-strategy ensemble: two complementary gene embeddings (a response-delta PCA and a cell coexpression PCA), three linear predictors (RidgeCV, a shrinkage Ridge, and distance-weighted KNN) blended by true leave-one-out cross-validation, and a mixture-of-programs cell generator with per-program low-rank covariance so predicted populations keep realistic gene--gene structure. \textbf{Part~2} (combinatorial) reframes the problem in delta space: a Delta-SVD builds \emph{eigen-perturbations} from the 11 known single-gene deltas, Ridge out-of-distribution transfer carries those deltas to the 7 held-out targets across 90{,}815 cells, the combined delta is denoised by projection onto the leading eigen-perturbations, and cells are generated by adding the clean delta to sampled controls. Both pipelines train and infer within the CrunchDAO cloud budget; final private-leaderboard standings are reported by CrunchDAO and are not restated here.\par}
 \end{tcolorbox}
 
-% ---- key findings --------------------------------------------------------
-\vspace{0.8em}
-\lab{Key Findings}
-\vspace{0.3em}
+\vspace{10pt}
+\seclabel{Key findings}\vspace{4pt}
 
-\begin{tcbraster}[raster columns=3,raster column skip=8pt,raster equal height=rows,
-  enhanced,colback=white,colframe=boxline,boxrule=0.4pt,arc=1pt,
-  left=9pt,right=9pt,top=8pt,bottom=9pt,
-  borderline west={2pt}{0pt}{accent}]
-\begin{tcolorbox}
-\badge{1}\\[0.4em]
-\textbf{Linear, by design.}\\[0.25em]
-{\footnotesize\color{cardtext} Both parts favour engineered features and closed-form linear models over deep nets, matching evidence that DL does not yet win here.}
-\end{tcolorbox}
-\begin{tcolorbox}
-\badge{2}\\[0.4em]
-\textbf{Honest cross-validation.}\\[0.25em]
-{\footnotesize\color{cardtext} Ensemble weights and shrinkage are tuned by true leave-one-out (hat-matrix / fold) predictions, not in-sample fits, to curb overconfident extrapolation.}
-\end{tcolorbox}
-\begin{tcolorbox}
-\badge{3}\\[0.4em]
-\textbf{Model the perturbation.}\\[0.25em]
-{\footnotesize\color{cardtext} Part~2's shift from cell space to delta space (eigen-perturbations + OOD transfer) is the main conceptual change between the two submissions.}
-\end{tcolorbox}
-\end{tcbraster}
+\noindent\begin{minipage}[t]{0.317\textwidth}\msgcard{1}{Linear, by design.}{Both parts favour engineered features and closed-form linear models over deep nets, matching evidence that deep learning does not yet win on single-cell perturbation prediction.}\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\msgcard{2}{Model the perturbation.}{Part~2's shift from cell space to delta space, eigen-perturbations plus out-of-distribution transfer, is the main conceptual change between the two submissions.}\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\msgcard{3}{Honest cross-validation.}{Ensemble weights and shrinkage are tuned by true leave-one-out predictions, not in-sample fits, to curb overconfident extrapolation to unseen targets.}\end{minipage}
 
-% ---- section 1 -----------------------------------------------------------
-\sectlabel{1}{Problem setting and the two tasks}
+\sect{Section 1}{The two tasks and the scoring that shapes them}
+Each task provides single-cell RNA-seq (AnnData \fn{.h5ad}) of control (NC) and perturbed cells at day~14 of adipocyte differentiation, and asks for the full single-cell response of held-out perturbation targets. Submissions implement a \fn{train()}\,/\,\fn{infer()} interface, are pushed to the CrunchDAO cloud, and are scored on held-out perturbations. The leaderboard combines three complementary metrics: the Pearson correlation of the perturbation delta on the scored genes, the Maximum Mean Discrepancy (MMD) between predicted and true cell populations, and an $L_1$ term on cell-program proportions. The delta framing matters: the Pearson metric measures $\mathrm{corr}(\hat{y}-\mu_{\mathrm{NC}},\, y-\mu_{\mathrm{NC}})$, so signal lives entirely in the predicted \emph{change} from control, not in the absolute expression level.
 
-Each task provides single-cell RNA-seq (AnnData \code{.h5ad}) of control (NC) and perturbed cells at day~14 of adipocyte differentiation, and asks for the full single-cell response of held-out perturbation targets. Submissions implement a \code{train()}\,/\,\code{infer()} interface, are pushed to the CrunchDAO cloud, and are scored on held-out perturbations. The leaderboard combines three complementary metrics: the Pearson correlation of the perturbation delta on the scored genes, the Maximum Mean Discrepancy (MMD) between predicted and true cell populations, and an $L_1$ term on cell-program proportions. The delta framing matters: the Pearson metric measures $\mathrm{corr}(\hat{y}-\mu_{\mathrm{NC}},\, y-\mu_{\mathrm{NC}})$, so signal lives entirely in the predicted \emph{change} from control, not in the absolute expression level.
+\begin{table}[H]
+\centering\footnotesize
+\caption{The two submissions in this repository. No leaderboard scores are restated; see CrunchDAO for the authoritative private-leaderboard results.}
+\vspace{2pt}\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.28}
+\rowcolors{2}{zebra}{paper}
+\begin{tabular}{@{}p{1.3cm}p{2.4cm}p{3.1cm}p{2.2cm}p{4.1cm}@{}}
+\rowcolor{headbg}
+\textbf{Part} & \textbf{Competition} & \textbf{Data} & \textbf{Held-out targets} & \textbf{Core method} \\
+Part 1 & \fn{broad-obesity-1} & 157 perturbed genes (150 TFs) & 2{,}863 single genes & Dual-embedding ensemble + per-program covariance \\
+Part 2 & \fn{broad-obesity-2} & 90{,}815 cells $\times$ 36{,}601 genes & 7 OOD of 18 (gene pairs) & Delta-SVD eigen-perturbations + Ridge OOD transfer \\
+\end{tabular}
+\end{table}
 
-Part~1 (\code{broad-obesity-1}) perturbs 157 genes (150 transcription factors) and asks for 2{,}863 unseen single-gene targets. Part~2 (\code{broad-obesity-2}) moves to two-gene combinations over a 90{,}815-cell, 36{,}601-gene dossier, with 18 test targets of which 11 are ``known'' (seen as single perturbations) and 7 are fully out-of-distribution.
-
-% ---- section 2 -----------------------------------------------------------
-\sectlabel{2}{Part 1 --- single-gene ensemble with per-program covariance}
-
+\sect{Section 2}{Part 1 --- single-gene ensemble with per-program covariance}
 The mean-response model represents each gene by two complementary embeddings: a \emph{response} embedding (PCA of the gene-by-perturbation delta matrix, capturing how a gene moves across all training perturbations) and a \emph{coexpression} embedding (PCA of the cell-by-gene matrix, defined for every gene and capturing baseline co-regulation). These are augmented with eight expression statistics into a 98-dimensional feature vector per target. Three predictors act in ensemble --- a primary RidgeCV, a strongly regularised Ridge as a shrinkage fallback, and distance-weighted KNN in the dual-embedding space --- with weights chosen by true leave-one-out cross-validation that maximises Pearson on the highly variable genes. A post-ensemble shrinkage factor pulls predictions toward the perturbed-mean baseline to prevent overconfident extrapolation for distant targets.
 
-Distributional accuracy comes from a mixture-of-programs generator: 100 cells per target are allocated across four cell states (pre-adipocyte, adipocyte, lipogenic, other) by multinomial sampling, with noise drawn from \emph{per-program} low-rank covariances estimated from training residuals so that gene-gene correlation structure is preserved rather than destroyed by independent Gaussian noise. A softplus replaces hard zero-clamping to avoid a point mass at zero that would distort MMD. Program proportions are predicted by per-program Ridge models blended with KNN, tuned on the competition's exact weighted $L_1$.
+Distributional accuracy comes from a mixture-of-programs generator: 100 cells per target are allocated across four cell states (pre-adipocyte, adipocyte, lipogenic, other) by multinomial sampling, with noise drawn from \emph{per-program} low-rank covariances estimated from training residuals so that gene--gene correlation structure is preserved rather than destroyed by independent Gaussian noise. A softplus replaces hard zero-clamping to avoid a point mass at zero that would distort MMD. Program proportions are predicted by per-program Ridge models blended with KNN, tuned on the competition's exact weighted $L_1$.
 
-% ---- section 3 -----------------------------------------------------------
-\sectlabel{3}{Part 2 --- perturbation-space projection and OOD transfer}
-
-Part~2 stops modelling cells and starts modelling perturbations. The pipeline has five stages:
-
-\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
-\item \textbf{Delta-SVD.} A singular value decomposition of the known delta vectors (perturbed minus control) yields \emph{eigen-perturbations}: the directions a CRISPR knockout can push the transcriptome in this cell type. In the final run, 6 components explained about 0.94 of the delta variance.
-\item \textbf{Ridge OOD transfer.} For the 7 unknown targets (CEBPD, CREB1, FOXO1, MLXIPL, PPARG, PPARG2, SREBF1), ridge regression on roughly 90K cells predicts each held-out profile from the known perturbations; the coefficients weight a transfer of known deltas, with correlated predictors auto-deduplicated.
-\item \textbf{Transcription-factor prior.} For the OOD master regulators, a curated TF-to-target prior is injected additively on the ridge residual.
-\item \textbf{Delta denoising.} The combined delta is projected onto the leading eigen-perturbations, removing any component that does not resemble a real CRISPR response.
-\item \textbf{Cell generation.} 100 control cells are sampled and the clean delta is added; a baseline subspace projection on the scored genes and a separate program-proportion head complete the output.
-\end{enumerate}
+\sect{Section 3}{Part 2 --- perturbation-space projection and OOD transfer}
+Part~2 stops modelling cells and starts modelling perturbations. The pipeline has five stages: \textbf{(1) Delta-SVD} --- a singular value decomposition of the known delta vectors (perturbed minus control) yields \emph{eigen-perturbations}, the directions a CRISPR knockout can push the transcriptome in this cell type (in the final run, 6 components explained about 0.94 of the delta variance); \textbf{(2) Ridge OOD transfer} --- for the 7 unknown targets (\fn{CEBPD}, \fn{CREB1}, \fn{FOXO1}, \fn{MLXIPL}, \fn{PPARG}, \fn{PPARG2}, \fn{SREBF1}), ridge regression on roughly 90K cells predicts each held-out profile from the known perturbations, and the coefficients weight a transfer of known deltas with correlated predictors auto-deduplicated; \textbf{(3) transcription-factor prior} --- for the OOD master regulators, a curated TF-to-target prior is injected additively on the ridge residual; \textbf{(4) delta denoising} --- the combined delta is projected onto the leading eigen-perturbations, removing any component that does not resemble a real CRISPR response; \textbf{(5) cell generation} --- 100 control cells are sampled and the clean delta is added, with a baseline subspace projection on the scored genes and a separate program-proportion head.
 
 The design choice that distinguishes Part~2 is working in the delta basis: because the metric scores the change from control, a prediction built as $\mu_{\mathrm{NC}} + \Delta_{\mathrm{clean}}$ keeps the full signal, whereas blending heavily toward absolute expression dilutes it.
 
-% ---- section 4 -----------------------------------------------------------
-\sectlabel{4}{Verification, scope, and reproducibility}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Part~2 final-run verification on the CrunchDAO cloud (run 74573). These are execution-integrity checks, not performance claims; the scored metrics live on CrunchDAO's leaderboard.}
+\vspace{2pt}\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.25}
+\rowcolors{2}{zebra}{paper}
+\begin{tabular}{@{}p{4.6cm}p{7.2cm}l@{}}
+\rowcolor{headbg}
+\textbf{Check} & \textbf{Observed} & \textbf{Status} \\
+Training & exit 0, 108\,s, 46.5\,GB peak RAM & \pass{OK} \\
+Inference & exit 0, 62 held-out perturbations $\times$ 36{,}601 genes & \pass{OK} \\
+Prediction output & \fn{prediction.h5ad} (8.5\,MB) + program-proportion CSV written & \pass{VALID} \\
+Internal Pearson figures & training diagnostics only, not held-out estimates & \caut{DO NOT TRUST} \\
+Competition data in repo & none; data distributed by CrunchDAO only & \pass{NONE} \\
+\end{tabular}
+\end{table}
 
-Both submissions were verified end to end on the CrunchDAO cloud: Part~2's final run trained and inferred successfully (62 held-out perturbations across 36{,}601 genes), writing a valid prediction AnnData and program-proportion CSV within the per-run budget. Several honest limits bound the work. The models are deliberately linear and feature-engineered; no claim is made that they beat the field, only that they are competitive without deep networks. Reported internal Pearson figures are training diagnostics and are not trustworthy as held-out estimates; the authoritative scores are CrunchDAO's private leaderboard. No competition data is redistributed in the repository.
+\sect{Section 4}{Scope, honesty, and reproducibility}
+Several limits bound the work. The models are deliberately linear and feature-engineered; no claim is made that they beat the field, only that they are competitive without deep networks. Reported internal Pearson figures are training diagnostics and are not trustworthy as held-out estimates; the authoritative scores are CrunchDAO's private leaderboard. No competition data is redistributed in the repository. Each part is self-contained and reproducible through the CrunchDAO CLI: install \fn{crunch-cli}, run \fn{crunch setup broad-obesity-1 <model> --token <token>} (or \fn{broad-obesity-2}), copy \fn{main.py}, \fn{requirements.txt} and the method description into the project, and \fn{crunch push}. The full repository, both submissions, method descriptions and this note, is archived under the MIT license at \weburl{github.com/FranzuBaren/crunchdao-broad-obesity}. Independent research conducted strictly in a personal capacity on personal time and compute; views and results do not represent any current or former employer.
 
-Each part is self-contained and reproducible through the CrunchDAO CLI:
-\begin{quote}\small\ttfamily
-pip install crunch-cli --upgrade\\
-crunch setup broad-obesity-1 <model> --token <token>\quad\# or broad-obesity-2\\
-\# copy main.py, requirements.txt, the method description into the project\\
-crunch push
-\end{quote}
-
-\vspace{0.3em}
-{\footnotesize\itshape Personal-capacity disclaimer: independent research conducted on personal time and compute. The single-cell data belongs to CrunchDAO and the Broad Institute and is not redistributed here; views and results do not represent any current or former employer.}
-
-% ---- references ----------------------------------------------------------
-\vspace{0.6em}
-\lab{References}
-\vspace{0.2em}
-
-{\footnotesize
-Ahlmann-Eltze, C., Huber, W., \& Anders, S. (2025). Deep-learning-based predictions of gene perturbation effects do not yet outperform simple linear baselines. \textit{Nature Methods}.\par
-Cui, H., Wang, C., Maan, H., et al. (2024). scGPT: toward building a foundation model for single-cell multi-omics using generative AI. \textit{Nature Methods}.\par
-Roohani, Y., Huang, K., \& Leskovec, J. (2024). Predicting transcriptional outcomes of novel multigene perturbations with GEARS. \textit{Nature Biotechnology}.\par
-}
+\vspace{3pt}{\color{rulewarm}\hrule height 0.5pt}
+\seclabel{Selected references}\vspace{2pt}
+{\footnotesize\sloppy
+\begin{itemize}[leftmargin=1.3em, itemindent=-1.3em, label={}, itemsep=2pt, topsep=1pt]
+  \item Ahlmann-Eltze, C., Huber, W., \& Anders, S. (2025). Deep-learning-based predictions of gene perturbation effects do not yet outperform simple linear baselines. \textit{Nature Methods}.
+  \item Cui, H., Wang, C., Maan, H., et al. (2024). scGPT: toward building a foundation model for single-cell multi-omics using generative AI. \textit{Nature Methods}.
+  \item Roohani, Y., Huang, K., \& Leskovec, J. (2024). Predicting transcriptional outcomes of novel multigene perturbations with GEARS. \textit{Nature Biotechnology}.
+\end{itemize}}
 
 \end{document}
