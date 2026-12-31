@@ -12,6 +12,9 @@ them:
 | **Part 1** | Predict the effect of held-out **single-gene** perturbations on single-cell gene expression | [`part1/`](part1/) |
 | **Part 2** | Predict the effect of held-out **combinatorial (two-gene)** perturbations | [`part2/`](part2/) |
 
+A technical note uniting both parts is in
+[`note/technical-note.pdf`](note/technical-note.pdf) (LaTeX source alongside it).
+
 Author: **Francesco Orsi** (CrunchDAO handle: `dull-francesco`).
 
 ---
