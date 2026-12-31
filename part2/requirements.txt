@@ -1,0 +1,8 @@
+# frozen from local environment
+
+anndata
+numpy==2.4.4
+pandas==3.0.2
+scikit-learn
+scipy
+torch
